@@ -1,0 +1,1 @@
+{"name":"agentflow","private":true,"scripts":{"setup":"npm install --prefix server && npm install --prefix client","dev":"node start.cjs","test":"npm test --prefix server","build":"npm run build --prefix client"}}

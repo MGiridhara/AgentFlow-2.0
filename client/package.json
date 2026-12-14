@@ -1,0 +1,1 @@
+{"name":"agentflow-client","private":true,"type":"module","scripts":{"dev":"vite --host 127.0.0.1","build":"vite build"},"dependencies":{"@xyflow/react":"^12.8.5","agentflow":"file:..","react":"^19.1.1","react-dom":"^19.1.1","vite":"^6.3.6"}}
