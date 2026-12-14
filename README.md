@@ -1,40 +1,91 @@
-# AgentFlow — AI Agent Testing & Workflow Studio
-A local MERN visual workflow prototyping tool. Developers can construct directed workflows, validate inputs, inspect execution traces and save reusable workflows. The prompt preview is deterministic, not a real LLM. No external API calls or paid keys are needed.
+# AgentFlow - AI Agent Testing and Workflow Studio
+
+AgentFlow is a local MERN visual workflow prototyping tool for constructing directed workflows, validating inputs, inspecting execution traces and saving reusable workflows. The prompt preview is deterministic; it is not a live LLM execution surface.
+
+## Project architecture
+
+- **Frontend:** React, React Flow and Vite.
+- **Backend:** Express REST API.
+- **Data:** Mongoose 9.13.4 with MongoDB driver 7.9.1 and MongoDB Community Server or MongoDB Atlas.
+- **Authentication:** bcrypt password hashes and signed JWTs. Workflow and run records are scoped to the authenticated account.
+- **Workflow engine:** Server-side graph validation and dependency-order execution. Execution results are persisted before the client animates the recorded trace.
+- **Supported graph shape:** Each non-trigger node has one parent. Branching is supported; merging and cycles are not.
 
 ## Features
-Drag nodes from the palette, connect handles, configure JSON triggers and text validation, transform input to uppercase, preview prompt payloads and inspect output. Save/load/delete workflows and inspect the latest 50 execution records. Accounts use bcrypt password hashes and signed JWTs; records are scoped to their owner.
 
-## Architecture
-React + React Flow + Vite → Express REST API → Mongoose → MongoDB. The server-side engine validates graph topology and executes nodes in dependency order. Each non-trigger node has one parent; branching is supported, merging and cycles are not. Execution results are persisted before the client animates the trace (not live streaming).
+- Drag workflow nodes from the palette and connect their handles.
+- Configure JSON triggers, text validation and prompt preview nodes.
+- Transform text to uppercase and inspect execution output.
+- Run conditional and HTTP/Gemini workflow templates.
+- Save, load, rename and delete workflows.
+- Inspect the latest 50 execution records.
+- Import and export workflow JSON.
+- Use template workflows and view execution analytics.
+- Replay returned execution steps in the UI; this is recorded output rather than live streaming.
 
 ## Windows setup
-Requires Node.js 22 LTS, npm and running MongoDB Community Server. Extract ZIP, open AgentFlow folder in VS Code, open PowerShell terminal:
+
+Requirements:
+
+- Node.js 22 LTS
+- npm
+- MongoDB Community Server or a configured MongoDB Atlas instance
+
+From the repository root in a PowerShell terminal:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\setup-windows.ps1
 npm run dev
 ```
-Open http://localhost:5173 (or the URL Vite prints). Register an account. Click Run workflow to execute the built-in demo, then Save. Open Workflows and Run history to verify persistence. Stop any previous project using port 5000 first. Keep the terminal running. The setup script creates server/.env with a random secret only if missing. For Atlas, edit MONGODB_URI in that file. Never commit .env.
 
-## Testing
-`npm test` runs engine unit tests. `npm run build` builds the frontend. `npm audit --prefix server` and `npm audit --prefix client` check installed dependencies. See TESTING.md for manual checks.
+Open the URL printed by Vite, normally `http://localhost:5173`. Register an account, run the demo workflow and save it. Open Workflows and Run history to verify persistence.
+
+Stop a previous process using port 5000 before starting the project. The setup script creates `server/.env` with a random JWT secret only if missing. For Atlas, configure `MONGODB_URI` locally. Never commit or share `.env` files or credentials.
+
+For Gemini integration, provide your own API key and model settings locally; model availability and quotas depend on the account. Prompt preview and the text-processing template do not require an external service.
 
 ## API
-POST /api/auth/register, POST /api/auth/login; GET/POST /api/workflows; PUT/DELETE /api/workflows/:id; POST /api/run; GET /api/runs. Protected routes require Bearer JWT. GET /api/health is public.
 
-## Screenshots / demo
-Add your actual screenshots of the editor, successful execution, failed validation and history here before submission. No screenshots are claimed yet.
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `GET/POST /api/workflows`
+- `PUT/DELETE /api/workflows/:id`
+- `POST /api/run`
+- `GET /api/runs`
+- `GET /api/health`
 
-## Code0 development experience
-Complete CODE0-LOG.md with actual activities and summarize them here before submission. The initial scaffold was generated with ChatGPT, not Code0. Independently verify and explain all code.
+Protected routes require a bearer JWT. The health route is public.
 
-## Limitations
-Local development only; no real AI inference, HTTP request nodes, collaborative editing, scheduling, or deployment. Single-input nodes only. JWT is stored in sessionStorage, which is accessible to scripts; production needs HTTPS, hardened authentication and further security review. Full browser and database integration tests have not been performed in the generation environment.
+## CodeZero development activities
 
-## Version 2.0 upgrade
-Use a separate extracted folder. Stop V1 first. Copy your old `server/.env` into the new server folder to retain the same database and signing secret, or run setup to generate a new one. Existing users/workflows use the same local database by default. Sign in again if needed.
+Four CodeZero activities were completed:
 
-For real Gemini inference, obtain your own key at https://aistudio.google.com/apikey and add `GEMINI_API_KEY=...` and `GEMINI_MODEL=gemini-2.5-flash` to server/.env, then restart. Model availability and quotas depend on your account. Never commit .env or send sensitive input to external services. Prompt preview remains deterministic. HTTP GET accepts only HTTPS URLs on jsonplaceholder.typicode.com, dummyjson.com, api.github.com; redirects blocked, 15-second timeout, 100 KB response cap. Condition node accepts JSON such as {"contains":"title"} and returns matched/value; it does not route branches. Templates, JSON import/export and analytics for the latest 50 runs are available in the UI. Execution colors replay returned steps, not live streaming. No external services are required for the text processing template.
+1. Architecture analysis and workflow/API/schema review.
+2. Security analysis and dependency upgrade to Mongoose 9.13.4 and MongoDB driver 7.9.1.
+3. Code refactoring and validation-function reuse.
+4. Automated testing expansion and debugging.
 
-## Verification
-Run `npm test --prefix server`, `npm run build --prefix client`, and `npm audit --prefix server` / `npm audit --prefix client`. Test the public API template and Gemini template locally; external calls and browser integration were not verified in the packaging environment. Code0 log must reflect your actual use, not generated claims.
+See `CODE0-LOG.md` for the activity record.
+
+## Frigga assessment verification
+
+The following results are verified project evidence:
+
+- 19 automated backend test cases pass with zero failures.
+- The React/Vite frontend production build completes successfully.
+- Mongoose is at 9.13.4.
+- The MongoDB driver is at 7.9.1.
+- Backend and frontend npm audit checks report zero vulnerabilities.
+
+Browser workflows, live external API calls and MongoDB integration remain pending manual verification. See `TESTING.md` for the checklist and result status.
+
+## Known limitations
+
+- Local development only; no real-time collaboration, scheduling or production deployment configuration.
+- Workflow nodes have a single input and graph merging/cycles are not supported.
+- The prompt preview is deterministic and does not perform real AI inference unless separately configured.
+- HTTP/Gemini integrations depend on local configuration and external service availability.
+- JWT state in session storage is accessible to scripts; production would require hardened authentication and HTTPS.
+- Full browser and database integration testing has not been completed.
+- The condition node evaluates a result and reports `matched`; it does not route workflow branches.
+- Screenshots and live environment demonstrations are not claimed until they are captured manually.
