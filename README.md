@@ -89,3 +89,11 @@ Browser workflows, live external API calls and MongoDB integration remain pendin
 - Full browser and database integration testing has not been completed.
 - The condition node evaluates a result and reports `matched`; it does not route workflow branches.
 - Screenshots and live environment demonstrations are not claimed until they are captured manually.
+- Live Gemini AI execution depends on external API
+  availability and API credentials.
+- During demonstration testing, the Gemini API
+  returned HTTP 503 (Service Unavailable).
+- Prompt Preview works independently of the
+  external AI service.
+- The Condition node evaluates Boolean conditions
+  but does not implement conditional branch routing.
